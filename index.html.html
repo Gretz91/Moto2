@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ride Da Nang – Motorbike Rentals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black: #0d0f12; 
+  --white: #f1f4f8; 
+  --red: #d90429; 
+  --red-dark: #b3001b;
+  --blue: #00b4d8; 
+  --yellow: #ffb703; 
+  --charcoal: #171c24; 
+  --muted: #6c7a89;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+
+/* hide/show by lang */
+body.vi [data-en] { display: none !important; }
+body:not(.vi) [data-vi] { display: none !important; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: rgba(13,15,18,0.92); backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(241,244,248,0.08);
+  gap: 0.8rem;
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem;
+  letter-spacing: 0.06em; color: var(--red); text-decoration: none; flex-shrink: 0;
+}
+.nav-right { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; }
+.nav-links a {
+  color: var(--white); text-decoration: none;
+  font-size: 0.82rem; letter-spacing: 0.07em; text-transform: uppercase;
+  opacity: 0.7; transition: opacity 0.2s;
+}
+.nav-links a:hover { opacity: 1; color: var(--blue); }
+.nav-cta {
+  background: var(--red); color: #fff !important; opacity: 1 !important;
+  padding: 0.45rem 1rem; border-radius: 3px; font-size: 0.82rem; font-weight: 500;
+  text-decoration: none; white-space: nowrap; transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--red-dark) !important; }
+
+/* Lang toggle */
+.lang-toggle {
+  display: flex; align-items: center;
+  border: 1px solid rgba(241,244,248,0.2); border-radius: 3px; overflow: hidden;
+  flex-shrink: 0;
+}
+.lang-btn {
+  padding: 0.38rem 0.6rem; font-size: 0.72rem; letter-spacing: 0.08em;
+  text-transform: uppercase; cursor: pointer; color: var(--white);
+  background: transparent; border: none; opacity: 0.45; transition: opacity 0.15s, background 0.15s;
+  font-family: 'DM Sans', sans-serif;
+}
+.lang-btn.active { background: var(--blue); opacity: 1; color: #000; font-weight: bold; }
+.lang-btn:hover:not(.active) { opacity: 0.85; }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  padding: 4px; background: none; border: none;
+}
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.25s; }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile drawer */
+.mobile-menu {
+  display: none; position: fixed; top: 57px; left: 0; right: 0; z-index: 99;
+  background: rgba(13,15,18,0.98); border-bottom: 1px solid rgba(241,244,248,0.1);
+  flex-direction: column; gap: 0; padding: 0.5rem 0 1rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: var(--white); text-decoration: none;
+  padding: 0.9rem 1.5rem; font-size: 1rem; opacity: 0.75;
+  border-bottom: 1px solid rgba(241,244,248,0.05);
+}
+.mobile-menu a:last-child { border-bottom: none; }
+.mobile-menu a.mob-cta { color: var(--red); font-weight: 500; opacity: 1; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 6rem 1.5rem 4rem;
+  position: relative;
+  background:
+    linear-gradient(to top, rgba(13,15,18,1) 0%, rgba(13,15,18,0.4) 55%, rgba(13,15,18,0.15) 100%),
+    url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80') center/cover no-repeat;
+}
+.hero-tag {
+  display: inline-block; background: var(--yellow); color: #000;
+  font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 0.3rem 0.75rem; border-radius: 2px; margin-bottom: 1rem; align-self: flex-start;
+  font-weight: 600;
+}
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.4rem, 13vw, 9rem);
+  line-height: 0.92; letter-spacing: 0.02em; margin-bottom: 1.2rem;
+}
+.hero h1 span { color: var(--red); }
+.hero-sub {
+  font-size: clamp(0.9rem, 3.5vw, 1.05rem); font-weight: 300; opacity: 0.75;
+  max-width: 480px; line-height: 1.65; margin-bottom: 2rem;
+}
+.hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--red); color: #fff;
+  padding: 0.9rem 1.6rem; border-radius: 3px;
+  font-size: 0.9rem; font-weight: 500; text-decoration: none;
+  letter-spacing: 0.03em; transition: background 0.2s;
+  border: none; cursor: pointer; white-space: nowrap;
+}
+.btn-primary:hover { background: var(--red-dark); }
+.btn-outline {
+  border: 1px solid rgba(241,244,248,0.4); color: var(--white);
+  padding: 0.9rem 1.6rem; border-radius: 3px;
+  font-size: 0.9rem; font-weight: 300; text-decoration: none;
+  transition: border-color 0.2s, background 0.2s; white-space: nowrap;
+}
+.btn-outline:hover { border-color: var(--blue); background: rgba(0,180,216,0.07); color: var(--blue); }
+
+/* ── TRUST BAR ── */
+.trust-bar {
+  background: var(--charcoal);
+  border-top: 1px solid rgba(241,244,248,0.06); border-bottom: 1px solid rgba(241,244,248,0.06);
+  padding: 1rem 1.5rem; display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center;
+}
+.trust-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; opacity: 0.6; }
+.trust-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+
+/* ── SECTIONS ── */
+section { padding: 4rem 1.5rem; }
+.section-label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.8rem; }
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.2rem, 7vw, 4.2rem);
+  letter-spacing: 0.03em; line-height: 1; margin-bottom: 1rem;
+}
+.section-sub { font-size: 0.95rem; font-weight: 300; opacity: 0.6; max-width: 560px; line-height: 1.7; }
+
+/* ── FLEET ── */
+#fleet { background: var(--charcoal); }
+.fleet-header { max-width: 1100px; margin: 0 auto 2.5rem; }
+.fleet-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1px; max-width: 1100px; margin: 0 auto;
+  border: 1px solid rgba(241,244,248,0.08);
+}
+.bike-card {
+  background: var(--black); padding: 1.6rem 1.6rem 2rem;
+  border: 1px solid rgba(241,244,248,0.08); transition: background 0.2s;
+}
+.bike-card:hover { background: #131922; }
+.bike-badge {
+  display: inline-block; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.22rem 0.55rem; border-radius: 2px; margin-bottom: 1rem;
+}
+.badge-popular { background: rgba(217,4,41,0.15); color: #ff4d6d; }
+.badge-adventure { background: rgba(255,183,3,0.15); color: var(--yellow); }
+.badge-city { background: rgba(241,244,248,0.08); color: rgba(241,244,248,0.55); }
+.badge-auto { background: rgba(0,180,216,0.15); color: var(--blue); }
+.bike-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.04em; margin-bottom: 0.25rem; }
+.bike-cc { font-size: 0.75rem; opacity: 0.4; letter-spacing: 0.06em; margin-bottom: 1.2rem; }
+.bike-price-row { display: flex; align-items: baseline; gap: 0.4rem; margin-bottom: 0.3rem; }
+.bike-price { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--red); }
+.bike-price-unit { font-size: 0.75rem; opacity: 0.5; }
+.bike-price-vnd { font-size: 0.78rem; opacity: 0.35; margin-bottom: 1.2rem; }
+.bike-features { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.bike-features li { font-size: 0.8rem; opacity: 0.55; display: flex; align-items: flex-start; gap: 0.5rem; }
+.bike-features li::before { content: '—'; color: var(--blue); opacity: 0.7; flex-shrink: 0; margin-top: 1px; }
+
+/* ── HOW IT WORKS ── */
+#how { background: var(--black); }
+.how-inner { max-width: 1100px; margin: 0 auto; }
+.how-header { margin-bottom: 2.5rem; }
+.steps-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid rgba(241,244,248,0.06); border-left: 1px solid rgba(241,244,248,0.06);
+}
+.step {
+  padding: 2rem 1.5rem;
+  border-right: 1px solid rgba(241,244,248,0.06); border-bottom: 1px solid rgba(241,244,248,0.06);
+}
+.step-num { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; line-height: 1; color: rgba(0,180,216,0.12); margin-bottom: 0.6rem; }
+.step-title { font-weight: 500; font-size: 0.95rem; margin-bottom: 0.5rem; }
+.step-desc { font-size: 0.83rem; opacity: 0.5; line-height: 1.65; }
+
+/* ── ROUTES ── */
+#routes { background: var(--charcoal); }
+.routes-inner { max-width: 1100px; margin: 0 auto; }
+.routes-header { margin-bottom: 2.5rem; }
+.routes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+.route-card { border: 1px solid rgba(241,244,248,0.08); border-radius: 4px; overflow: hidden; }
+.route-img { height: 160px; width: 100%; background-size: cover; background-position: center; position: relative; }
+.route-km {
+  position: absolute; bottom: 0.7rem; left: 0.7rem;
+  background: rgba(13,15,18,0.85); font-size: 0.68rem;
+  letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 2px; color: var(--yellow);
+}
+.route-body { padding: 1.2rem 1.3rem; }
+.route-name { font-weight: 500; font-size: 0.95rem; margin-bottom: 0.35rem; }
+.route-desc { font-size: 0.82rem; opacity: 0.5; line-height: 1.6; }
+
+/* ── FAQ ── */
+#faq { background: var(--black); }
+.faq-inner { max-width: 760px; margin: 0 auto; }
+.faq-header { margin-bottom: 2.5rem; }
+.faq-item { border-bottom: 1px solid rgba(241,244,248,0.08); padding: 1.2rem 0; }
+.faq-q {
+  font-weight: 500; font-size: 0.92rem; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 1rem; list-style: none; line-height: 1.4;
+}
+.faq-q::after { content: '+'; color: var(--blue); font-size: 1.2rem; flex-shrink: 0; margin-top: -2px; }
+.faq-q.open::after { content: '−'; }
+.faq-a { font-size: 0.86rem; opacity: 0.55; line-height: 1.75; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+.faq-a.open { max-height: 300px; padding-top: 0.8rem; }
+
+/* ── CONTACT ── */
+#contact { background: var(--charcoal); }
+.contact-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+}
+.contact-info .section-sub { margin-bottom: 2rem; }
+.contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+.contact-link {
+  display: flex; align-items: center; gap: 0.9rem; text-decoration: none; color: var(--white);
+  padding: 1rem 1.2rem; border: 1px solid rgba(241,244,248,0.1); border-radius: 4px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.contact-link:hover { border-color: var(--blue); background: rgba(0,180,216,0.05); }
+.contact-link-icon {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.95rem;
+}
+.icon-wa { background: #25D366; } .icon-zalo { background: #0068FF; } .icon-pin { background: var(--red); }
+.contact-link-text { display: flex; flex-direction: column; }
+.contact-link-label { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.4; margin-bottom: 0.15rem; }
+.contact-link-val { font-size: 0.88rem; }
+.map-wrap { border-radius: 4px; overflow: hidden; border: 1px solid rgba(241,244,248,0.08); height: 320px; }
+.map-wrap iframe { width: 100%; height: 100%; border: none; filter: grayscale(30%) contrast(1.05); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black); border-top: 1px solid rgba(241,244,248,0.08);
+  padding: 2rem 1.5rem; display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.35rem; color: var(--red); letter-spacing: 0.06em; text-decoration: none; }
+.footer-copy { font-size: 0.75rem; opacity: 0.3; }
+.footer-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.footer-links a { font-size: 0.75rem; opacity: 0.35; color: var(--white); text-decoration: none; }
+.footer-links a:hover { opacity: 0.65; color: var(--blue); }
+
+/* ── FLOATING WA ── */
+.float-wa {
+  position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 200;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: #25D366; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+  text-decoration: none; font-size: 1.4rem; transition: transform 0.2s;
+}
+.float-wa:hover { transform: scale(1.08); }
+
+/* ── MOBILE ── */
+@media (max-width: 767px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  nav { padding: 0.85rem 1.2rem; }
+
+  .hero { padding: 5.5rem 1.2rem 3.5rem; }
+  section { padding: 3rem 1.2rem; }
+  .trust-bar { padding: 0.9rem 1.2rem; gap: 1rem; }
+
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-outline { text-align: center; width: 100%; max-width: 320px; }
+
+  .fleet-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .step { padding: 1.5rem 1.2rem; }
+  .step-num { font-size: 3rem; }
+  .routes-grid { grid-template-columns: 1fr; }
+  .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .map-wrap { height: 240px; }
+  footer { flex-direction: column; align-items: flex-start; }
+  .footer-links { order: -1; }
+  .trust-item { font-size: 0.75rem; }
+  .float-wa { bottom: 1.2rem; right: 1.2rem; width: 48px; height: 48px; font-size: 1.2rem; }
+}
+@media (max-width: 400px) {
+  .hero h1 { font-size: 3rem; }
+  .section-title { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Ride Da Nang</a>
+  <ul class="nav-links">
+    <li><a href="#fleet" data-en>Fleet</a><a href="#fleet" data-vi>Xe Máy</a></li>
+    <li><a href="#routes" data-en>Routes</a><a href="#routes" data-vi>Tuyến Đường</a></li>
+    <li><a href="#faq" data-en>FAQ</a><a href="#faq" data-vi>Hỏi Đáp</a></li>
+    <li><a href="#contact" class="nav-cta" data-en>Book Now</a><a href="#contact" class="nav-cta" data-vi>Đặt Ngay</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-en">EN</button>
+      <button class="lang-btn" id="btn-vi">VI</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#fleet" data-en>Fleet</a>
+  <a href="#fleet" data-vi>Xe Máy</a>
+  <a href="#routes" data-en>Routes</a>
+  <a href="#routes" data-vi>Tuyến Đường</a>
+  <a href="#faq" data-en>FAQ</a>
+  <a href="#faq" data-vi>Hỏi Đáp</a>
+  <a href="#contact" class="mob-cta" data-en>Book Now</a>
+  <a href="#contact" class="mob-cta" data-vi>Đặt Ngay</a>
+</div>
+
+<section class="hero">
+  <div class="hero-tag" data-en>Da Nang's Trusted Rental Shop</div>
+  <div class="hero-tag" data-vi>Thuê Xe Uy Tín Tại Đà Nẵng</div>
+  <h1 data-en>Explore<br>on your<br><span>own terms.</span></h1>
+  <h1 data-vi>Khám phá<br>theo cách<br><span>của bạn.</span></h1>
+  <p class="hero-sub" data-en>Automatic & manual bikes from $6/day. No hidden fees, free helmet, pickup from your hotel.</p>
+  <p class="hero-sub" data-vi>Xe số & xe tay ga từ $6/ngày. Không phí ẩn, mũ bảo hiểm miễn phí, giao xe tận khách sạn.</p>
+  <div class="hero-actions">
+    <a href="https://wa.me/84XXXXXXXXX" class="btn-primary" data-en>📱 WhatsApp Us</a>
+    <a href="https://wa.me/84XXXXXXXXX" class="btn-primary" data-vi>📱 Nhắn WhatsApp</a>
+    <a href="#fleet" class="btn-outline" data-en>View Fleet</a>
+    <a href="#fleet" class="btn-outline" data-vi>Xem Xe</a>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-item" data-en><div class="trust-dot"></div>English spoken</div>
+  <div class="trust-item" data-vi><div class="trust-dot"></div>Tiếng Anh & Việt</div>
+  <div class="trust-item" data-en><div class="trust-dot"></div>Free helmet included</div>
+  <div class="trust-item" data-vi><div class="trust-dot"></div>Tặng mũ bảo hiểm</div>
+  <div class="trust-item" data-en><div class="trust-dot"></div>Hotel delivery available</div>
+  <div class="trust-item" data-vi><div class="trust-dot"></div>Giao xe tận nơi</div>
+  <div class="trust-item" data-en><div class="trust-dot"></div>Maps & route tips</div>
+  <div class="trust-item" data-vi><div class="trust-dot"></div>Có bản đồ tuyến đường</div>
+  <div class="trust-item" data-en><div class="trust-dot"></div>Flexible return times</div>
+  <div class="trust-item" data-vi><div class="trust-dot"></div>Thời gian trả xe linh động</div>
+</div>
+
+<section id="fleet">
+  <div class="fleet-header">
+    <div class="section-label" data-en>Our Fleet</div>
+    <div class="section-label" data-vi>Đội Xe</div>
+    <div class="section-title" data-en>Pick your ride</div>
+    <div class="section-title" data-vi>Chọn xe của bạn</div>
+    <p class="section-sub" data-en>All bikes are well-maintained and road-ready. Prices in USD and VND — no surprises.</p>
+    <p class="section-sub" data-vi>Tất cả xe đều được bảo dưỡng kỹ càng. Giá niêm yết rõ ràng bằng USD và VND.</p>
+  </div>
+  <div class="fleet-grid">
+    <div class="bike-card">
+      <div class="bike-badge badge-auto" data-en>Automatic</div>
+      <div class="bike-badge badge-auto" data-vi>Xe Tay Ga</div>
+      <div class="bike-name">Honda Wave</div>
+      <div class="bike-cc" data-en>110cc · Automatic · City Cruiser</div>
+      <div class="bike-cc" data-vi>110cc · Tay Ga · Đi Phố</div>
+      <div class="bike-price-row">
+        <div class="bike-price">$6</div>
+        <div class="bike-price-unit" data-en>/ day</div>
+        <div class="bike-price-unit" data-vi>/ ngày</div>
+      </div>
+      <div class="bike-price-vnd">≈ 150,000 VND</div>
+      <ul class="bike-features">
+        <li data-en>Great for city & beach rides</li><li data-vi>Lý tưởng đi phố & biển</li>
+        <li data-en>Fuel-efficient</li><li data-vi>Tiết kiệm xăng</li>
+        <li data-en>Easy for beginners</li><li data-vi>Dễ lái, phù hợp người mới</li>
+        <li data-en>Helmet + lock included</li><li data-vi>Kèm mũ & khóa xe</li>
+      </ul>
+    </div>
+    <div class="bike-card">
+      <div class="bike-badge badge-popular" data-en>Most Popular</div>
+      <div class="bike-badge badge-popular" data-vi>Phổ Biến Nhất</div>
+      <div class="bike-name">Honda Air Blade</div>
+      <div class="bike-cc" data-en>125cc · Automatic · All-Rounder</div>
+      <div class="bike-cc" data-vi>125cc · Tay Ga · Đa Năng</div>
+      <div class="bike-price-row">
+        <div class="bike-price">$8</div>
+        <div class="bike-price-unit" data-en>/ day</div>
+        <div class="bike-price-unit" data-vi>/ ngày</div>
+      </div>
+      <div class="bike-price-vnd">≈ 200,000 VND</div>
+      <ul class="bike-features">
+        <li data-en>Ideal for Hai Van Pass</li><li data-vi>Phù hợp đèo Hải Vân</li>
+        <li data-en>Comfortable for two</li><li data-vi>Chở hai người thoải mái</li>
+        <li data-en>USB charging port</li><li data-vi>Cổng sạc USB</li>
+        <li data-en>Helmet + lock included</li><li data-vi>Kèm mũ & khóa xe</li>
+      </ul>
+    </div>
+    <div class="bike-card">
+      <div class="bike-badge badge-adventure" data-en>Adventure</div>
+      <div class="bike-badge badge-adventure" data-vi>Phượt Xa</div>
+      <div class="bike-name">Honda Winner X</div>
+      <div class="bike-cc" data-en>150cc · Semi-auto · Sport</div>
+      <div class="bike-cc" data-vi>150cc · Côn tay · Thể Thao</div>
+      <div class="bike-price-row">
+        <div class="bike-price">$12</div>
+        <div class="bike-price-unit" data-en>/ day</div>
+        <div class="bike-price-unit" data-vi>/ ngày</div>
+      </div>
+      <div class="bike-price-vnd">≈ 300,000 VND</div>
+      <ul class="bike-features">
+        <li data-en>Great for mountain passes</li><li data-vi>Mạnh mẽ trên đèo núi</li>
+        <li data-en>Strong engine, sporty feel</li><li data-vi>Động cơ khỏe, cảm giác thể thao</li>
+        <li data-en>For experienced riders</li><li data-vi>Dành cho người có kinh nghiệm</li>
+        <li data-en>Helmet + lock included</li><li data-vi>Kèm mũ & khóa xe</li>
+      </ul>
+    </div>
+    <div class="bike-card">
+      <div class="bike-badge badge-city" data-en>Manual</div>
+      <div class="bike-badge badge-city" data-vi>Xe Số</div>
+      <div class="bike-name">Yamaha Exciter</div>
+      <div class="bike-cc" data-en>150cc · Manual · Sport</div>
+      <div class="bike-cc" data-vi>150cc · Xe Số · Thể Thao</div>
+      <div class="bike-price-row">
+        <div class="bike-price">$12</div>
+        <div class="bike-price-unit" data-en>/ day</div>
+        <div class="bike-price-unit" data-vi>/ ngày</div>
+      </div>
+      <div class="bike-price-vnd">≈ 300,000 VND</div>
+      <ul class="bike-features">
+        <li data-en>Popular with experienced riders</li><li data-vi>Được dân phượt yêu thích</li>
+        <li data-en>Fast & responsive</li><li data-vi>Nhanh & nhạy bén</li>
+        <li data-en>Long-distance trips</li><li data-vi>Phù hợp chuyến dài</li>
+        <li data-en>Helmet + lock included</li><li data-vi>Kèm mũ & khóa xe</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="how-inner">
+    <div class="how-header">
+      <div class="section-label" data-en>The Process</div>
+      <div class="section-label" data-vi>Quy Trình</div>
+      <div class="section-title" data-en>Ready in minutes</div>
+      <div class="section-title" data-vi>Thuê xe trong vài phút</div>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title" data-en>Contact us</div>
+        <div class="step-title" data-vi>Liên hệ</div>
+        <div class="step-desc" data-en>Message us on WhatsApp or Zalo with your dates and preferred bike. We reply fast.</div>
+        <div class="step-desc" data-vi>Nhắn tin qua WhatsApp hoặc Zalo với ngày thuê và loại xe. Chúng tôi phản hồi nhanh.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title" data-en>Pick up or delivery</div>
+        <div class="step-title" data-vi>Nhận xe</div>
+        <div class="step-desc" data-en>Come to our shop near the city centre, or we deliver to your hotel for a small fee.</div>
+        <div class="step-desc" data-vi>Đến cửa hàng gần trung tâm, hoặc chúng tôi giao xe tận khách sạn với phụ phí nhỏ.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title" data-en>Passport deposit</div>
+        <div class="step-title" data-vi>Đặt cọc hộ chiếu</div>
+        <div class="step-desc" data-en>We hold a copy of your passport (not the original). No large cash deposits required.</div>
+        <div class="step-desc" data-vi>Chúng tôi giữ bản sao hộ chiếu (không giữ bản gốc). Không yêu cầu đặt cọc tiền mặt lớn.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title" data-en>Ride free</div>
+        <div class="step-title" data-vi>Lên đường!</div>
+        <div class="step-desc" data-en>We'll hand you a map with the best local routes and tips. Then the road is yours.</div>
+        <div class="step-desc" data-vi>Chúng tôi tặng bản đồ với các tuyến đường đẹp nhất. Và con đường là của bạn.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="routes">
+  <div class="routes-inner">
+    <div class="routes-header">
+      <div class="section-label" data-en>Popular Routes</div>
+      <div class="section-label" data-vi>Tuyến Đường Phổ Biến</div>
+      <div class="section-title" data-en>Where will you go?</div>
+      <div class="section-title" data-vi>Bạn sẽ đi đâu?</div>
+      <p class="section-sub" data-en>Da Nang is the perfect base. Epic roads in every direction.</p>
+      <p class="section-sub" data-vi>Đà Nẵng là điểm xuất phát lý tưởng. Những cung đường tuyệt đẹp theo mọi hướng.</p>
+    </div>
+    <div class="routes-grid">
+      <div class="route-card">
+        <div class="route-img" style="background-image: url('https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=800&q=80')">
+          <div class="route-km" data-en>~30 km round trip</div>
+          <div class="route-km" data-vi>~30 km khứ hồi</div>
+        </div>
+        <div class="route-body">
+          <div class="route-name" data-en>Hai Van Pass</div>
+          <div class="route-name" data-vi>Đèo Hải Vân</div>
+          <div class="route-desc" data-en>Arguably Vietnam's most scenic coastal road. Sweeping ocean views, cool mountain air, very little traffic early morning.</div>
+          <div class="route-desc" data-vi>Một trong những cung đường ven biển đẹp nhất Việt Nam. Tầm nhìn ra biển tuyệt đẹp, khí hậu mát mẻ, ít xe vào buổi sáng.</div>
+        </div>
+      </div>
+      <div class="route-card">
+        <div class="route-img" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80')">
+          <div class="route-km" data-en>~5 km from shop</div>
+          <div class="route-km" data-vi>~5 km từ cửa hàng</div>
+        </div>
+        <div class="route-body">
+          <div class="route-name" data-en>My Khe Beach Strip</div>
+          <div class="route-name" data-vi>Bãi Biển Mỹ Khê</div>
+          <div class="route-desc" data-en>Cruise the beach road at sunset. 10 km of pristine coastline, seafood restaurants, and beach bars.</div>
+          <div class="route-desc" data-vi>Lái xe dọc bãi biển lúc hoàng hôn. 10 km bờ biển tuyệt đẹp, nhà hàng hải sản và quán bar.</div>
+        </div>
+      </div>
+      <div class="route-card">
+        <div class="route-img" style="background-image: url('https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=800&q=80')">
+          <div class="route-km" data-en>~30 km one-way</div>
+          <div class="route-km" data-vi>~30 km một chiều</div>
+        </div>
+        <div class="route-body">
+          <div class="route-name" data-en>Hoi An Day Trip</div>
+          <div class="route-name" data-vi>Chuyến Ngày Hội An</div>
+          <div class="route-desc" data-en>Follow the coast or cut through rice fields to the ancient town of Hoi An. A perfect full-day ride.</div>
+          <div class="route-desc" data-vi>Đi theo đường ven biển hoặc qua cánh đồng lúa đến phố cổ Hội An. Chuyến đi hoàn hảo cho cả ngày.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <div class="section-label" data-en>FAQ</div>
+      <div class="section-label" data-vi>Câu Hỏi Thường Gặp</div>
+      <div class="section-title" data-en>Good to know</div>
+      <div class="section-title" data-vi>Thông tin cần biết</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" data-en>Do I need an international driving licence?</div>
+      <div class="faq-q" data-vi>Tôi có cần bằng lái xe quốc tế không?</div>
+      <div class="faq-a" data-en>Technically yes for motorbikes over 50cc in Vietnam. In practice, most foreigners ride without one and police checkpoints rarely stop tourists. We recommend getting an IDP for peace of mind — we won't ask to see one to rent to you.</div>
+      <div class="faq-a" data-vi>Về mặt kỹ thuật là có, với xe trên 50cc. Trong thực tế, hầu hết khách nước ngoài đều đi mà không có bằng và trạm kiểm soát ít khi dừng du khách. Chúng tôi khuyên nên có bằng quốc tế để an tâm — nhưng sẽ không yêu cầu khi thuê xe.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" data-en>What deposit do you require?</div>
+      <div class="faq-q" data-vi>Bạn yêu cầu đặt cọc như thế nào?</div>
+      <div class="faq-a" data-en>We take a photocopy of your passport as deposit — we do NOT keep your original passport. No large cash deposits. Just the daily rental fee paid upfront.</div>
+      <div class="faq-a" data-vi>Chúng tôi giữ bản sao hộ chiếu — không giữ bản gốc. Không cần đặt cọc tiền mặt lớn. Chỉ trả tiền thuê trước.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" data-en>What if the bike breaks down?</div>
+      <div class="faq-q" data-vi>Nếu xe bị hỏng thì sao?</div>
+      <div class="faq-a" data-en>Call or message us and we'll guide you to the nearest mechanic (free fix for anything not caused by an accident) or come to you. Vietnam has mechanics on almost every street corner.</div>
+      <div class="faq-a" data-vi>Gọi hoặc nhắn tin cho chúng tôi. Chúng tôi sẽ hướng dẫn đến thợ sửa xe gần nhất (miễn phí nếu không do tai nạn) hoặc đến hỗ trợ trực tiếp.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" data-en>Can I drop off the bike in Hoi An or Hue?</div>
+      <div class="faq-q" data-vi>Tôi có thể trả xe ở Hội An hoặc Huế không?</div>
+      <div class="faq-a" data-en>Yes! One-way rentals are possible for an extra fee. Very popular for Da Nang → Hoi An or Da Nang → Hue. Just let us know when you book.</div>
+      <div class="faq-a" data-vi>Được! Thuê một chiều với phụ phí nhỏ. Rất phổ biến theo hành trình Đà Nẵng → Hội An hoặc Đà Nẵng → Huế. Cho chúng tôi biết khi đặt xe.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" data-en>Can two people ride on one bike?</div>
+      <div class="faq-q" data-vi>Hai người có thể đi chung một xe không?</div>
+      <div class="faq-a" data-en>Absolutely — all our bikes are designed for two. The Air Blade and Winner X are best for two riders on longer trips.</div>
+      <div class="faq-a" data-vi>Được — tất cả xe đều thiết kế cho hai người. Air Blade và Winner X là lựa chọn tốt nhất cho hai người trên chặng đường dài.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" data-en>Do you offer weekly or monthly rates?</div>
+      <div class="faq-q" data-vi>Có giá thuê theo tuần hoặc tháng không?</div>
+      <div class="faq-a" data-en>Yes! Weekly rates get a 15% discount, monthly rentals get 30% off. Great for expats and digital nomads. Message us for a custom quote.</div>
+      <div class="faq-a" data-vi>Có! Thuê theo tuần giảm 15%, theo tháng giảm 30%. Phù hợp cho người nước ngoài định cư và digital nomad. Nhắn tin để được báo giá.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="section-label" data-en>Find us</div>
+      <div class="section-label" data-vi>Tìm chúng tôi</div>
+      <div class="section-title" data-en>Get in touch</div>
+      <div class="section-title" data-vi>Liên hệ ngay</div>
+      <p class="section-sub" data-en>We speak English. Message us any time — we usually reply within minutes during the day.</p>
+      <p class="section-sub" data-vi>Chúng tôi nói được tiếng Anh. Nhắn tin bất cứ lúc nào — thường phản hồi trong vài phút.</p>
+      <div class="contact-links" style="margin-top:1.5rem;">
+        <a href="https://wa.me/84XXXXXXXXX" class="contact-link" target="_blank">
+          <div class="contact-link-icon icon-wa">📱</div>
+          <div class="contact-link-text">
+            <span class="contact-link-label">WhatsApp</span>
+            <span class="contact-link-val">+84 XX XXX XXXX</span>
+          </div>
+        </a>
+        <a href="https://zalo.me/84XXXXXXXXX" class="contact-link" target="_blank">
+          <div class="contact-link-icon icon-zalo">💬</div>
+          <div class="contact-link-text">
+            <span class="contact-link-label">Zalo</span>
+            <span class="contact-link-val">+84 XX XXX XXXX</span>
+          </div>
+        </a>
+        <a href="https://maps.app.goo.gl/G1Pcmf4pZeK27Tr37" class="contact-link" target="_blank">
+          <div class="contact-link-icon icon-pin">📍</div>
+          <div class="contact-link-text">
+            <span class="contact-link-label" data-en>Address</span>
+            <span class="contact-link-label" data-vi>Địa chỉ</span>
+            <span class="contact-link-val">Vĩnh Phát Motorbikes Rental, Đà Nẵng</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <iframe src="https://maps.google.com/maps?q=16.0630591,108.2307197&z=16&output=embed"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="footer-logo" href="#">Ride Da Nang</a>
+  <div class="footer-links">
+    <a href="#fleet" data-en>Fleet</a><a href="#fleet" data-vi>Xe Máy</a>
+    <a href="#routes" data-en>Routes</a><a href="#routes" data-vi>Tuyến Đường</a>
+    <a href="#faq" data-en>FAQ</a><a href="#faq" data-vi>Hỏi Đáp</a>
+    <a href="#contact" data-en>Contact</a><a href="#contact" data-vi>Liên Hệ</a>
+  </div>
+  <div class="footer-copy">© 2025 Vĩnh Phát Motorbikes Rental · ridedanang.com</div>
+</footer>
+
+<a href="https://wa.me/84XXXXXXXXX" class="float-wa" target="_blank" title="WhatsApp">💬</a>
+
+<script>
+  // ── Lang toggle ──
+  const btnEn = document.getElementById('btn-en');
+  const btnVi = document.getElementById('btn-vi');
+  function setLang(lang) {
+    document.body.classList.toggle('vi', lang === 'vi');
+    btnEn.classList.toggle('active', lang === 'en');
+    btnVi.classList.toggle('active', lang === 'vi');
+    document.documentElement.lang = lang === 'vi' ? 'vi' : 'en';
+    try { localStorage.setItem('rdlang', lang); } catch(e) {}
+  }
+  btnEn.addEventListener('click', () => setLang('en'));
+  btnVi.addEventListener('click', () => setLang('vi'));
+  try {
+    const saved = localStorage.getItem('rdlang');
+    if (saved) setLang(saved);
+    else if (navigator.language && navigator.language.startsWith('vi')) setLang('vi');
+  } catch(e) {}
+
+  // ── Hamburger ──
+  const ham = document.getElementById('hamburger');
+  const mob = document.getElementById('mobile-menu');
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    mob.classList.toggle('open');
+  });
+  mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    ham.classList.remove('open'); mob.classList.remove('open');
+  }));
+
+  // ── FAQ accordion ──
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        const answers = item.querySelectorAll('.faq-a');
+        const questions = item.querySelectorAll('.faq-q');
+        const isOpen = q.classList.contains('open');
+        document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+        document.querySelectorAll('.faq-q').forEach(qq => qq.classList.remove('open'));
+        if (!isOpen) {
+          answers.forEach(a => a.classList.add('open'));
+          questions.forEach(qq => qq.classList.add('open'));
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
